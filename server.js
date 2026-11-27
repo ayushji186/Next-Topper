@@ -83,6 +83,10 @@ async function handle(request, ctx) {
   const pathname = url.pathname;
   const origin = url.origin;
 
+  if (pathname === '/__ping') {
+    return jsonRes({ ok: true, ts: Date.now() });
+  }
+
   if (pathname === '/__health') {
     const t = Date.now();
     try { const r = await fetch(UPSTREAM + '/', { redirect: 'manual' }); return jsonRes({ upstream: UPSTREAM, status: r.status, ms: Date.now() - t }); }
@@ -336,6 +340,9 @@ const server = http.createServer(async (req, res) => {
     let body;
     if (!['GET', 'HEAD'].includes(req.method)) { const c = []; for await (const x of req) c.push(x); body = Buffer.concat(c); }
     const request = new Request(proto + '://' + req.headers.host + req.url, { method: req.method, headers: hdrs, body });
+    if (!selfPingUrl && req.headers.host && !/^(localhost|127\.0\.0\.1)(:|$)/i.test(req.headers.host)) {
+      selfPingUrl = proto + '://' + req.headers.host;
+    }
     const pn = new URL(request.url).pathname;
     let r;
     if (pn.startsWith('/edx-api/') || pn === '/edx-config.json') {
@@ -361,4 +368,17 @@ const server = http.createServer(async (req, res) => {
     res.end('Bad gateway');
   }
 });
-initDB().then(() => server.listen(PORT, () => console.log('Shyama on http://localhost:' + PORT + '  ->  ' + (process.env.UPSTREAM || DEFAULT_UPSTREAM) + '   admin: /admin')));
+let selfPingUrl = String(process.env.SELF_PING_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
+const SELF_PING_MS = 10 * 60 * 1000;
+function startSelfPing() {
+  setInterval(async () => {
+    if (!selfPingUrl) return;
+    try { await fetch(selfPingUrl + '/__ping', { method: 'GET', cache: 'no-store' }); }
+    catch (e) { console.error('[self-ping failed]', e.message); }
+  }, SELF_PING_MS).unref();
+}
+
+initDB().then(() => server.listen(PORT, () => {
+  console.log('Shyama on http://localhost:' + PORT + '  ->  ' + (process.env.UPSTREAM || DEFAULT_UPSTREAM) + '   admin: /admin');
+  startSelfPing();
+}));
