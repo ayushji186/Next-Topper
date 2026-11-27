@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Shyama — Admin</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141415;--card:#19191b;--in:#232325;--line:rgba(237,237,237,0.08);--tx:#ededed;--tx2:#a1a1a6;--mu:#85858b;--pr:#e5a93c;--pr-h:#ebb756;--pr-tx:#141415;--ok:#4cc38a;--err:#e5484d;--bar:#323236}
+body.l{--bg:#fafafa;--card:#ffffff;--in:#f4f4f5;--line:rgba(23,23,23,0.08);--tx:#171717;--tx2:#525252;--mu:#737373;--pr:#d99a2b;--pr-h:#c78b22;--pr-tx:#ffffff;--ok:#16a34a;--err:#dc2626;--bar:#d4d4d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.w{max-width:1024px;margin:0 auto;padding:24px 16px}
+@media(min-width:640px){.w{padding:24px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h1{font-size:18px;font-weight:500;margin:0;letter-spacing:-0.01em}
+h2{font-size:15px;font-weight:500;margin:0 0 12px;color:var(--tx)}
+label{display:block;font-size:12px;color:var(--mu);margin:12px 0 4px}
+input,textarea,select{width:100%;padding:8px 12px;background:var(--in);border:1px solid var(--line);border-radius:8px;color:var(--tx);font:inherit;outline:none;transition:border-color 150ms cubic-bezier(0.22,1,0.36,1)}
+input:focus,textarea:focus,select:focus{border-color:var(--pr)}
+input[type=checkbox]{width:auto;accent-color:var(--pr)}
+input[type=color]{height:36px;padding:4px}
+.b{background:var(--pr);color:var(--pr-tx);border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;margin-top:12px;font-size:13px;transition:background-color 150ms cubic-bezier(0.22,1,0.36,1),transform 120ms cubic-bezier(0.22,1,0.36,1)}
+.b:hover{background:var(--pr-h)}.b:active{transform:scale(0.98)}
+.b.r{background:var(--err);color:#fff}.b.r:hover{opacity:.9}
+.b.g{background:var(--in);color:var(--tx);border:1px solid var(--line)}.b.g:hover{border-color:var(--mu)}
+.b.s{padding:4px 12px;margin:0;font-size:12px;font-weight:500}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.st{background:var(--in);border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-align:left}
+.st b{display:block;font-size:24px;font-weight:500;line-height:1.2;color:var(--tx)}
+.st span{display:block;font-size:12px;color:var(--mu);margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row label{margin:0;color:var(--tx2);font-size:13px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:20px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.tabs button{background:transparent;border:1px solid transparent;color:var(--tx2);border-radius:6px;padding:8px 12px;white-space:nowrap;cursor:pointer;font-size:13px;font-weight:500;transition:color 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms cubic-bezier(0.22,1,0.36,1)}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{background:var(--in);border-color:var(--line);color:var(--pr)}
+.n{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.n:last-child{border-bottom:0}.n small,.mu{color:var(--mu)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:6px;color:#141415;margin-right:8px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:140px;padding:12px 0 24px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 35px)}
+.chart div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;min-height:4px;position:relative;transition:background-color 150ms cubic-bezier(0.22,1,0.36,1)}
+.chart div:last-child{background:var(--pr)}
+.chart div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mu)}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ok);color:#141415;font-weight:500;padding:8px 16px;border-radius:8px;display:none;z-index:9;max-width:92vw}
+#login{max-width:360px;margin:12vh auto}.hide{display:none}
+.warn{background:rgba(229,169,60,0.12);border:1px solid rgba(229,169,60,0.28);color:var(--tx);padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px}
+.link{color:var(--pr);text-decoration:none;font-size:13px;font-weight:500}.link:hover{text-decoration:underline}
+</style></head><body><div id="msg"></div>
+<div class="w" id="login"><div class="card"><h1>Admin Login</h1><p class="mu" style="margin:4px 0 16px">Shyama</p>
+<input type="password" id="pw" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="b" style="width:100%" onclick="login()">Sign in</button><p id="err" style="color:var(--err);margin:8px 0 0;font-size:13px"></p></div></div>
+
+<div class="w hide" id="app">
+<div class="top"><h1>Shyama <span class="mu" style="font-weight:400">/ Admin</span></h1><div class="row"><button class="b g s" id="thbtn" onclick="document.body.classList.toggle('l');localStorage.setItem('edxl',document.body.classList.contains('l')?1:'')">Theme</button><a class="link" href="/" target="_blank">Open app</a><button class="b r s" onclick="logout()">Logout</button></div></div>
+<div id="nowarn" class="warn hide"></div>
+<div class="tabs" id="tabs"></div>
+
+<div id="t-dash"><div class="card"><h2>Overview</h2><div class="g" id="stats"></div></div>
+<div class="card"><h2>Visits — last 14 days</h2><div class="chart" id="chart"></div><p class="mu" id="chartNote" style="margin:12px 0 0;font-size:12px"></p></div>
+<div class="card"><h2>Upstream status</h2><div class="row"><button class="b" style="margin-top:0" onclick="health()">Check status</button><span id="hl" class="mu"></span></div></div>
+<div class="card"><h2>Quick actions</h2><div class="row"><button class="b" style="margin-top:0" onclick="reloadAll()">Force reload all users</button><button class="b g" style="margin-top:0" onclick="tab('notif')">New notification</button></div></div></div>
+
+<div id="t-notif" class="hide"><div class="card"><h2 id="nformT">Send notification</h2>
+<label>Title</label><input id="nt" maxlength="120"><label>Message</label><textarea id="nm" rows="3" maxlength="600"></textarea>
+<div class="g2"><div><label>Link (optional)</label><input id="nl" placeholder="https://..."></div><div><label>Type</label><select id="ny"><option value="info">Info</option><option value="success">Success</option><option value="warning">Warning</option><option value="urgent">Urgent</option></select></div>
+<div><label>Publish at (optional)</label><input type="datetime-local" id="np_"></div><div><label>Auto-expire at (optional)</label><input type="datetime-local" id="ne"></div></div>
+<div class="row" style="margin-top:12px"><input type="checkbox" id="npin"><label for="npin">Pin to top</label></div>
+<div class="row"><button class="b" id="nsend" onclick="sendN()">Send</button><button class="b g hide" id="ncancel" onclick="resetN()">Cancel edit</button></div></div>
+<div class="card"><h2>Notifications <span class="mu" id="ncount"></span></h2><div id="nlist"></div><button class="b r s" style="margin-top:12px" onclick="clearN()">Delete all</button></div></div>
+
+<div id="t-pop" class="hide"><div class="card"><h2>Telegram popup</h2>
+<div class="row"><input type="checkbox" id="te"><label for="te">Enabled</label></div>
+<label>Telegram URL</label><input id="tu"><label>Title</label><input id="tti"><label>Text</label><textarea id="tx" rows="2"></textarea><label>Button text</label><input id="tb">
+<div class="g2"><div><label>Show again after (hours, 0 = every visit)</label><input type="number" id="th" min="0"></div><div><label>Delay (seconds)</label><input type="number" id="td" min="0"></div></div></div>
+<div class="card"><h2>Social links (shown in popup)</h2><div id="soc"></div><button class="b g s" style="margin-top:8px" onclick="addSoc()">Add link</button></div>
+<div class="card"><h2>Promo popup</h2><p class="mu" style="margin:0 0 12px">Shown once per user until the text changes.</p>
+<div class="row"><input type="checkbox" id="pe"><label for="pe">Enabled</label></div><label>Title</label><input id="pti"><label>Text</label><textarea id="ptx" rows="2"></textarea>
+<div class="g2"><div><label>Button text</label><input id="pbt"></div><div><label>Button URL</label><input id="pu"></div></div></div></div>
+
+<div id="t-look" class="hide"><div class="card"><h2>Announcement banner</h2><div class="row"><input type="checkbox" id="ae"><label for="ae">Enabled</label></div>
+<label>Text</label><input id="at" maxlength="300"><div class="g2"><div><label>Link (optional)</label><input id="al"></div><div><label>Border accent</label><input type="color" id="ac"></div></div></div>
+<div class="card"><h2>Maintenance mode</h2><div class="row"><input type="checkbox" id="me"><label for="me">Enabled — show maintenance screen to all visitors</label></div><label>Message</label><input id="mm"></div>
+<div class="card"><h2>Controls</h2><div class="g2" id="feat"></div><div class="g2"><div><label>Accent color</label><input type="color" id="acc"></div></div></div>
+<div class="card"><h2>Custom CSS</h2><textarea id="css" rows="5" placeholder="/* optional */"></textarea></div></div>
+
+<div id="t-sec" class="hide"><div class="card"><h2>Change password</h2><input type="password" id="op" placeholder="Current password" autocomplete="current-password"><label></label><input type="password" id="npw" placeholder="New password (min 8 characters)" autocomplete="new-password"><button class="b" onclick="chpw()">Update password</button></div>
+<div class="card"><h2>Sessions</h2><button class="b r" style="margin-top:0" onclick="logoutAll()">Log out all sessions</button></div>
+<div class="card"><h2>Login history</h2><div id="logins"></div></div><div class="card"><h2>Activity log</h2><div id="audit"></div></div></div>
+
+<div id="t-bak" class="hide"><div class="card"><h2>Backup</h2><button class="b" style="margin-top:0" onclick="exportCfg()">Download edx-config.json</button></div>
+<div class="card"><h2>Restore</h2><input type="file" id="imp" accept=".json"><button class="b" onclick="importCfg()">Import configuration</button></div></div>
+
+<div id="savebar" class="hide" style="position:sticky;bottom:16px"><button class="b" style="width:100%;font-size:14px;padding:12px 16px" onclick="save()">Save settings</button></div>
+<p class="mu" style="text-align:center;font-size:12px;margin-top:20px">Shyama · <span id="host"></span></p>
+</div>
+<script>
+var T=sessionStorage.getItem('edxt')||'',C=null,D=null,editId=null,$=function(i){return document.getElementById(i)};
+if(localStorage.getItem('edxl'))document.body.classList.add('l');
+var TABS=[['dash','Dashboard'],['notif','Notifications'],['pop','Popups'],['look','Appearance'],['sec','Security'],['bak','Backup']];
+$('tabs').innerHTML=TABS.map(function(t){return '<button id="tb-'+t[0]+'" onclick="tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+function tab(n){TABS.forEach(function(t){$('t-'+t[0]).classList.toggle('hide',t[0]!==n);$('tb-'+t[0]).classList.toggle('on',t[0]===n)});$('savebar').classList.toggle('hide',n!=='pop'&&n!=='look')}
+function msg(m,bad){var e=$('msg');e.textContent=m;e.style.background=bad?'var(--err)':'var(--ok)';e.style.color=bad?'#fff':'#141415';e.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(function(){e.style.display='none'},3000)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function api(p,m,b){return fetch('/edx-api/'+p,{method:m||'GET',headers:{'content-type':'application/json',authorization:'Bearer '+T},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.status===404&&!j.error)throw new Error('Admin API is unavailable on this host');if(r.status===401&&T){logout();throw new Error('Session expired — sign in again')}if(!r.ok)throw new Error(j.error||'Error '+r.status);return j})})}
+function login(){fetch('/edx-api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.status===404&&!j.error)throw new Error('Admin API is unavailable on this host');if(!r.ok)throw new Error(j.error||'Incorrect password');return j})}).then(function(j){T=j.token;sessionStorage.setItem('edxt',T);$('pw').value='';start()}).catch(function(e){$('err').textContent=e.message})}
+function logout(){sessionStorage.removeItem('edxt');T='';$('app').classList.add('hide');$('login').classList.remove('hide')}
+function start(){api('admin/data').then(function(d){$('login').classList.add('hide');$('app').classList.remove('hide');apply(d);if(!start.done){start.done=1;tab('dash')}}).catch(function(e){$('login').classList.remove('hide');if(T)$('err').textContent=e.message})}
+function refresh(){return api('admin/data').then(apply)}
+function apply(d){D=d;C=d.config;$('host').textContent='Host: '+d.host;
+ var w=$('nowarn');if(!d.persistent){w.classList.remove('hide');w.textContent='Storage is not configured on this host (bind KV "EDX_KV") — changes will not persist.'}else w.classList.add('hide');
+ var s=d.stats;$('stats').innerHTML=[['Views today',s.enabled?s.today:'—'],['Unique today',s.enabled?s.uniqueToday:'—'],['Total (30d)',s.enabled?s.total:'—'],['Live notifications',d.publicCount],['Telegram popup',C.telegram.enabled?'On':'Off'],['Maintenance',C.maintenance.enabled?'On':'Off']].map(function(x){return '<div class="st"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');
+ var mx=Math.max.apply(null,s.days.map(function(x){return x.v}).concat([1]));$('chart').innerHTML=s.days.map(function(x){return '<div title="'+x.d+': '+x.v+' views, '+x.u+' unique" style="height:'+Math.max(4,x.v/mx*100)+'%"><span>'+x.d.slice(3)+'</span></div>'}).join('');$('chartNote').textContent=s.enabled?'':'Visit stats are tracked on Node hosts only.';
+ var t=C.telegram;$('te').checked=t.enabled;$('tu').value=t.url;$('tti').value=t.title;$('tx').value=t.text;$('tb').value=t.btnText;$('th').value=t.intervalHours;$('td').value=t.delaySec;
+ $('soc').innerHTML='';(C.social||[]).forEach(function(x){addSoc(x)});
+ var p=C.promo;$('pe').checked=p.enabled;$('pti').value=p.title;$('ptx').value=p.text;$('pbt').value=p.btnText;$('pu').value=p.url;
+ var a=C.announcement;$('ae').checked=a.enabled;$('at').value=a.text;$('al').value=a.link;$('ac').value=a.color;
+ $('me').checked=C.maintenance.enabled;$('mm').value=C.maintenance.message;$('acc').value=C.accent;$('css').value=C.customCss;
+ var F={tgButton:'Telegram button',bell:'Notification bell',share:'Share button',install:'Install button',offlineBar:'Offline bar'};
+ $('feat').innerHTML=Object.keys(F).map(function(k){return '<div class="row"><input type="checkbox" id="f_'+k+'" '+(C.features[k]!==false?'checked':'')+'><label for="f_'+k+'">'+F[k]+'</label></div>'}).join('');
+ var tp={info:'#e5a93c',success:'#4cc38a',warning:'#e5a93c',urgent:'#e5484d'},now=Date.now();
+ var ns=C.notifications.slice().sort(function(a,b){return b.ts-a.ts});$('ncount').textContent='('+ns.length+')';
+ $('nlist').innerHTML=ns.length?ns.map(function(n){var st=(n.publishAt||0)>now?'Scheduled '+new Date(n.publishAt).toLocaleString():(n.expiresAt&&n.expiresAt<=now?'Expired':'Live');
+  return '<div class="n"><div><span class="tag" style="background:'+tp[n.type]+'">'+n.type+'</span>'+(n.pinned?'Pinned · ':'')+'<b>'+esc(n.title)+'</b><br>'+esc(n.message)+(n.link?'<br><a class="link" href="'+esc(safeUrl(n.link))+'" target="_blank">'+esc(n.link)+'</a>':'')+'<br><small>'+st+' · '+new Date(n.ts).toLocaleString()+'</small></div><div class="row" style="flex-direction:column;align-items:stretch"><button class="b g s" onclick="editN(\''+n.id+'\')">Edit</button><button class="b r s" onclick="delN(\''+n.id+'\')">Delete</button></div></div>'}).join(''):'<span class="mu">No notifications</span>';
+ $('logins').innerHTML=d.logins.length?d.logins.map(function(l){return '<div class="n"><span>'+(l.ok?'OK':'Failed')+' · '+esc(l.ip)+' <small>'+esc(l.ua)+'</small></span><small>'+new Date(l.ts).toLocaleString()+'</small></div>'}).join(''):'<span class="mu">—</span>';
+ $('audit').innerHTML=d.audit.length?d.audit.map(function(l){return '<div class="n"><span>'+esc(l.a)+'</span><small>'+new Date(l.ts).toLocaleString()+'</small></div>'}).join(''):'<span class="mu">—</span>'}
+function addSoc(x){x=x||{label:'',url:''};var d=document.createElement('div');d.className='g2';d.style.marginBottom='8px';d.innerHTML='<input placeholder="Label (e.g. YouTube)" value="'+esc(x.label)+'"><div class="row"><input placeholder="https://..." value="'+esc(x.url)+'" style="flex:1"><button class="b r s" onclick="this.closest(\'.g2\').remove()">Remove</button></div>';$('soc').appendChild(d)}
+function gather(){var f={};['tgButton','bell','share','install','offlineBar'].forEach(function(k){f[k]=$('f_'+k).checked});
+ var soc=[].slice.call($('soc').children).map(function(r){var i=r.querySelectorAll('input');return{label:i[0].value.trim(),url:i[1].value.trim()}}).filter(function(x){return x.label&&x.url});
+ return{telegram:{enabled:$('te').checked,url:$('tu').value.trim(),title:$('tti').value,text:$('tx').value,btnText:$('tb').value,intervalHours:+$('th').value||0,delaySec:+$('td').value||0},social:soc,
+ promo:{enabled:$('pe').checked,title:$('pti').value,text:$('ptx').value,btnText:$('pbt').value,url:$('pu').value.trim()},announcement:{enabled:$('ae').checked,text:$('at').value,link:$('al').value.trim(),color:$('ac').value},
+ maintenance:{enabled:$('me').checked,message:$('mm').value},features:f,accent:$('acc').value,customCss:$('css').value}}
+function save(){api('admin/config','POST',gather()).then(function(){msg('Settings saved');return refresh()}).catch(function(e){msg(e.message,1)})}
+function ms(id){var v=$(id).value;return v?new Date(v).getTime():0}
+function tl(ms){if(!ms)return'';var d=new Date(ms-new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)}
+function sendN(){var t=$('nt').value.trim(),m=$('nm').value.trim();if(!t||!m)return msg('Enter both title and message',1);
+ var b={title:t,message:m,link:$('nl').value.trim(),type:$('ny').value,pinned:$('npin').checked,publishAt:ms('np_'),expiresAt:ms('ne')};
+ api(editId?'admin/notify/'+editId:'admin/notify',editId?'PUT':'POST',b).then(function(){msg(editId?'Notification updated':'Notification sent');resetN();return refresh()}).catch(function(e){msg(e.message,1)})}
+function resetN(){editId=null;['nt','nm','nl','np_','ne'].forEach(function(i){$(i).value=''});$('npin').checked=false;$('ny').value='info';$('nformT').textContent='Send notification';$('nsend').textContent='Send';$('ncancel').classList.add('hide')}
+function editN(id){var n=C.notifications.filter(function(x){return x.id===id})[0];if(!n)return;editId=id;$('nt').value=n.title;$('nm').value=n.message;$('nl').value=n.link;$('ny').value=n.type;$('npin').checked=n.pinned;$('np_').value=tl(n.publishAt);$('ne').value=tl(n.expiresAt);$('nformT').textContent='Edit notification';$('nsend').textContent='Update';$('ncancel').classList.remove('hide');tab('notif');scrollTo(0,0)}
+function delN(id){if(confirm('Delete this notification?'))api('admin/notify/'+id,'DELETE').then(refresh).catch(function(e){msg(e.message,1)})}
+function clearN(){if(confirm('Delete all notifications?'))api('admin/notify','DELETE').then(refresh).catch(function(e){msg(e.message,1)})}
+function reloadAll(){if(confirm('Reload the app for all connected users?'))api('admin/reload','POST').then(function(){msg('Reload triggered')}).catch(function(e){msg(e.message,1)})}
+function chpw(){api('admin/password','POST',{old:$('op').value,new:$('npw').value}).then(function(){$('op').value=$('npw').value='';msg('Password updated — sign in again');setTimeout(logout,1200)}).catch(function(e){msg(e.message,1)})}
+function logoutAll(){if(confirm('Log out all admin sessions?'))api('admin/logout-all','POST').then(function(){logout()}).catch(function(e){msg(e.message,1)})}
+function exportCfg(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:'application/json'}));a.download='edx-config.json';a.click()}
+function importCfg(){var f=$('imp').files[0];if(!f)return msg('Choose a JSON file',1);var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result)}catch(e){return msg('Invalid JSON',1)}if(!confirm('Replace current settings with this backup?'))return;api('admin/import','POST',j).then(function(){msg('Configuration imported');return refresh()}).catch(function(e){msg(e.message,1)})};r.readAsText(f)}
+function health(){$('hl').textContent='Checking...';fetch('/__health').then(function(r){return r.json()}).then(function(j){$('hl').textContent=(j.error?'Error: '+j.error:'Status '+j.status+' · '+j.ms+' ms')+' · '+j.upstream}).catch(function(){$('hl').textContent='Check failed'})}
+if(T)start();
+</script></body></html>
