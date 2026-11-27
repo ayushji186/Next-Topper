@@ -188,7 +188,7 @@ async function nodeStatic(request) {
 }
 
 // ===================== STUDY PREMIUM - admin core (shared: Node file store / Cloudflare KV store) =====================
-const EDX_DEFAULT_PW = 'edxnt0001$9d272c69d6ef0e9f961a97de3575be3b974a623fe4d11f81c74bd0a9a4afd07c'; // PBKDF2 hash only, never the plain password. Change it in /admin -> Security.
+const EDX_DEFAULT_PW = '922352cfc78669cf$cf390632746ebc2924c9607dd4f32cdeeefdb6dd91c51077989d0f23f5806298'; // PBKDF2 hash only, never the plain password. Change it in /admin -> Security.
 const _te = new TextEncoder();
 const _hx = (b) => Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('');
 const _rnd = (n) => _hx(crypto.getRandomValues(new Uint8Array(n)));
