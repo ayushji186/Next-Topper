@@ -213,7 +213,7 @@ const TYPES = ['info', 'success', 'warning', 'urgent'];
 
 function edxDefaults() {
   return { developer: 'Shobhit',
-    telegram: { enabled: true, url: 'https://t.me/edulearnx', title: 'Join EduLearnX on Telegram', text: 'Latest batches, notes, updates aur offers sabse pehle Telegram channel par milenge. Abhi join karo!', btnText: 'Join Telegram Channel', intervalHours: 6, delaySec: 3 },
+    telegram: { enabled: false, url: 'https://t.me/edulearnx', title: 'Join Shyama on Telegram', text: 'Latest batches, notes, updates aur offers sabse pehle Telegram channel par milenge. Abhi join karo!', btnText: 'Join Telegram Channel', intervalHours: 6, delaySec: 3 },
     social: [], promo: { enabled: false, id: '', title: '', text: '', btnText: 'Open', url: '' },
     announcement: { enabled: false, text: '', color: '#6d28d9', link: '' },
     maintenance: { enabled: false, message: 'App maintenance mode me hai. Thodi der baad aao.' },

@@ -91,7 +91,7 @@
   }
   function welcomePopup() {
     popup('<div class="edx-ico"><img src="/logo-edulearnx.png" alt="Shyama" style="width:28px;height:28px;object-fit:contain"></div><h3>Shyama</h3><p>Built by Developer Ayush Pandey.\nSelect any batch to start watching lectures and reading notes.</p><button type="button" class="edx-b1">Continue</button>', function () {
-      if (!tgPopup()) promoPopup();
+      promoPopup();
     });
     return true;
   }
@@ -107,7 +107,7 @@
       (soc ? '<div class="edx-soc">' + soc + '</div>' : '') + '<button class="edx-b2">Later</button>', function () { set('edx_tg', Date.now()); promoPopup(); });
     return true;
   }
-  function startPopups() { setTimeout(function () { if (!welcomePopup() && !tgPopup()) promoPopup(); }, 600); }
+  function startPopups() { setTimeout(function () { if (!welcomePopup()) promoPopup(); }, 600); }
 
   var bar;
   function announce() {
