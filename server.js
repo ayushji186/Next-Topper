@@ -132,9 +132,28 @@ async function handle(request, ctx) {
     h.set('origin', UPSTREAM);
     h.set('referer', UPSTREAM + '/');
     const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
-    const up = await fetch(UPSTREAM + pathname + url.search, {
-      method: request.method, headers: h, body: hasBody ? await request.arrayBuffer() : undefined, redirect: 'manual',
-    });
+    const bodyBuf = hasBody ? await request.arrayBuffer() : undefined;
+    const maxTries = hasBody ? 1 : 3;
+    let up;
+    for (let attempt = 1; attempt <= maxTries; attempt++) {
+      try {
+        up = await fetch(UPSTREAM + pathname + url.search, {
+          method: request.method,
+          headers: h,
+          body: bodyBuf,
+          redirect: 'manual',
+          signal: AbortSignal.timeout(25000),
+        });
+        if (attempt < maxTries && (up.status === 502 || up.status === 503 || up.status === 504)) {
+          await new Promise((r) => setTimeout(r, 250 * attempt));
+          continue;
+        }
+        break;
+      } catch (e) {
+        if (attempt === maxTries) throw e;
+        await new Promise((r) => setTimeout(r, 250 * attempt));
+      }
+    }
 
     if (up.status >= 520 && up.status <= 530) {
       if (pathname.startsWith('/api/')) return jsonRes({ success: false, error: 'Source site is down (' + up.status + ')' }, 502);
@@ -154,11 +173,15 @@ async function handle(request, ctx) {
     }
 
     const ct = up.headers.get('content-type') || '';
+    const isStreamOrApi = /(mpegurl|dash\+xml)/i.test(ct) || pathname.startsWith('/api/');
     if (REWRITE_TYPES.test(ct) && up.status !== 304) {
       if (/javascript|html/i.test(ct)) out.set('cache-control', 'no-cache');
-      const text = rebrand((await up.text()).split(UPSTREAM).join(origin));
+      const raw = (await up.text()).split(UPSTREAM).join(origin);
+      const text = isStreamOrApi ? raw : rebrand(raw);
       return new Response(request.method === 'HEAD' ? null : text, { status: up.status, headers: out });
     }
+    const cl = up.headers.get('content-length');
+    if (cl && !up.headers.get('content-encoding')) out.set('content-length', cl);
     return new Response(request.method === 'HEAD' ? null : up.body, { status: up.status, headers: out });
   } catch (err) {
     if (pathname.startsWith('/api/')) return jsonRes({ success: false, error: 'Upstream unreachable' }, 502);

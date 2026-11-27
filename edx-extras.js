@@ -182,4 +182,33 @@
     run();
     try { new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   })();
+
+  /* Video stall recovery for mobile/slow connections */
+  (function () {
+    var timers = new WeakMap();
+    function clearT(v) { var t = timers.get(v); if (t) { clearTimeout(t); timers.delete(v); } }
+    function arm(v) {
+      clearT(v);
+      if (!v || v.paused || v.ended) return;
+      timers.set(v, setTimeout(function () {
+        if (v.paused || v.ended || v.readyState >= 3) return;
+        try {
+          if (v.buffered && v.buffered.length) {
+            for (var i = 0; i < v.buffered.length; i++) {
+              if (v.currentTime < v.buffered.start(i) && v.buffered.start(i) - v.currentTime < 2) {
+                v.currentTime = v.buffered.start(i) + 0.05;
+                break;
+              }
+            }
+          }
+          v.play().catch(function () {});
+        } catch (e) {}
+      }, 8000));
+    }
+    document.addEventListener('waiting', function (e) { if (e.target && e.target.tagName === 'VIDEO') arm(e.target); }, true);
+    document.addEventListener('stalled', function (e) { if (e.target && e.target.tagName === 'VIDEO') arm(e.target); }, true);
+    ['playing', 'pause', 'ended', 'canplay'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { if (e.target && e.target.tagName === 'VIDEO') clearT(e.target); }, true);
+    });
+  })();
 })();
