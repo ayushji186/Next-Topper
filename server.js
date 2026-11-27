@@ -33,7 +33,7 @@ function rebrand(s) {
     .replace(/,\(0,(\w+)\.jsx\)\("div",\{id:"utk-credit"[\s\S]*?children:"Utkarsh"\}\)\]\}\)\}\)/g, '')
     .split('D=I.slice(0,m)').join('D=I')
     .split('m<I.length&&').join('!1&&')
-    .split('new hF({maxBufferLength:45,enableWorker:!0})').join('new hF({maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:15,enableWorker:!1,abrEwmaDefaultEstimate:5e5,fragLoadingTimeOut:3e4,manifestLoadingTimeOut:2e4,levelLoadingTimeOut:2e4,fragLoadingMaxRetry:10,manifestLoadingMaxRetry:6,levelLoadingMaxRetry:6,nudgeMaxRetry:10,nudgeOffset:.2})')
+    .split('new hF({maxBufferLength:45,enableWorker:!0})').join('new hF({startLevel:0,capLevelToPlayerSize:!0,maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:15,enableWorker:!1,abrEwmaDefaultEstimate:5e5,abrBandWidthFactor:.7,abrBandWidthUpFactor:.5,fragLoadingTimeOut:3e4,manifestLoadingTimeOut:2e4,levelLoadingTimeOut:2e4,fragLoadingMaxRetry:10,manifestLoadingMaxRetry:6,levelLoadingMaxRetry:6,nudgeMaxRetry:10,nudgeOffset:.2})')
     .split('Search batches...').join('Search batches')
     .split("Let's Study →").join("Let's study")
     .split('+ ENROLL').join('Enroll')
